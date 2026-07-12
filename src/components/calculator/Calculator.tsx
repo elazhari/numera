@@ -62,8 +62,12 @@ const acStyle =
   "bg-red-600/20 backdrop-blur-sm text-red-400 hover:bg-red-600/30 active:bg-red-600/40 border border-red-600/30";
 
 export const Calculator: React.FC = () => {
-  const { display, expression, append, calculate, backspace, clear } =
-    useCalcStore();
+  const display = useCalcStore((s) => s.display);
+  const expression = useCalcStore((s) => s.expression);
+  const append = useCalcStore((s) => s.append);
+  const calculate = useCalcStore((s) => s.calculate);
+  const backspace = useCalcStore((s) => s.backspace);
+  const clear = useCalcStore((s) => s.clear);
 
   const handleClick = (btn: CalculatorButton) => {
     if (btn.value === "=") {

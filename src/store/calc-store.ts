@@ -1,4 +1,4 @@
-import { create } from "zustand";
+import { createStore, useStore } from "zustand";
 
 export interface HistoryEntry {
   expression: string;
@@ -38,7 +38,7 @@ function sanitizedEval(expr: string): string {
   }
 }
 
-export const useCalcStore = create<CalcState>((set) => ({
+export const calcStore = createStore<CalcState>((set) => ({
   display: "0",
   expression: "",
   history: [],
@@ -159,3 +159,6 @@ export const useCalcStore = create<CalcState>((set) => ({
       expression: "",
     }),
 }));
+
+export const useCalcStore = <T,>(selector: (state: CalcState) => T): T =>
+  useStore(calcStore, selector);

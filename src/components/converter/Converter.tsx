@@ -72,18 +72,16 @@ function CategoryPill({
 // ─── Composant principal ────────────────────────────────────
 
 export const Converter: React.FC = () => {
-  const {
-    category,
-    fromUnit,
-    toUnit,
-    inputValue,
-    result,
-    setCategory,
-    setFromUnit,
-    setToUnit,
-    setInputValue,
-    swapUnits,
-  } = useConvertStore();
+  const category = useConvertStore((s) => s.category);
+  const fromUnit = useConvertStore((s) => s.fromUnit);
+  const toUnit = useConvertStore((s) => s.toUnit);
+  const inputValue = useConvertStore((s) => s.inputValue);
+  const result = useConvertStore((s) => s.result);
+  const setCategory = useConvertStore((s) => s.setCategory);
+  const setFromUnit = useConvertStore((s) => s.setFromUnit);
+  const setToUnit = useConvertStore((s) => s.setToUnit);
+  const setInputValue = useConvertStore((s) => s.setInputValue);
+  const swapUnits = useConvertStore((s) => s.swapUnits);
 
   const units = getUnits(category);
   const catIndex = CATEGORY_ENTRIES.findIndex(([k]) => k === category);

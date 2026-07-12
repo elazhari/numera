@@ -67,7 +67,9 @@ function evaluateScientific(action: string, currentDisplay: string): string | nu
 
 export const Scientific: React.FC = () => {
   const [mode, setMode] = useState<Mode>("standard");
-  const { display, append, setDisplay } = useCalcStore();
+  const display = useCalcStore((s) => s.display);
+  const append = useCalcStore((s) => s.append);
+  const setDisplay = useCalcStore((s) => s.setDisplay);
 
   const handleSciAction = (action: string) => {
     if (action === "(" || action === ")") {

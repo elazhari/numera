@@ -4,7 +4,9 @@ import React from "react";
 import { useCalcStore } from "@/store/calc-store";
 
 export const History: React.FC = () => {
-  const { history, clearHistory, replayFromHistory } = useCalcStore();
+  const history = useCalcStore((s) => s.history);
+  const clearHistory = useCalcStore((s) => s.clearHistory);
+  const replayFromHistory = useCalcStore((s) => s.replayFromHistory);
 
   if (history.length === 0) {
     return (

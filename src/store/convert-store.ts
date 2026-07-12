@@ -1,7 +1,7 @@
 // ============================================================
 // convert-store.ts — Zustand store du convertisseur
 // ============================================================
-import { create } from 'zustand';
+import { createStore, useStore } from 'zustand';
 import { CATEGORIES, convert, getUnits, type CategoryKey } from '@/lib/conversions';
 
 export interface ConvertState {
@@ -31,7 +31,7 @@ function defaultUnits(category: CategoryKey): { from: string; to: string } {
   };
 }
 
-export const useConvertStore = create<ConvertStore>((set, get) => {
+export const convertStore = createStore<ConvertStore>((set, get) => {
   const defaultCat: CategoryKey = 'currency';
   const { from, to } = defaultUnits(defaultCat);
 
@@ -83,3 +83,6 @@ export const useConvertStore = create<ConvertStore>((set, get) => {
     },
   };
 });
+
+export const useConvertStore = <T,>(selector: (state: ConvertStore) => T): T =>
+  useStore(convertStore, selector);
